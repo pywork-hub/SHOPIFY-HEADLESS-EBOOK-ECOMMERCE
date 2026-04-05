@@ -1,0 +1,37 @@
+import type { IIcon } from '@/shared/interfaces/components/icon/icon.interface'
+import type { FC } from 'react'
+
+const RatingIcon: FC<IIcon> = ({ fillPercent = 0 }) => {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			width="24"
+			height="24"
+		>
+			<defs>
+				<clipPath id="starClip">
+					<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+				</clipPath>
+			</defs>
+			<rect
+				x="0"
+				y="0"
+				width="100%"
+				height="100%"
+				fill="#ffc400ff"
+				clipPath="url(#starClip)"
+			/>
+			<rect
+				x={`${fillPercent}%`}
+				y="0"
+				width="100%"
+				height="100%"
+				fill="#D9D9D9"
+				clipPath="url(#starClip)"
+			/>
+		</svg>
+	)
+}
+
+export default RatingIcon

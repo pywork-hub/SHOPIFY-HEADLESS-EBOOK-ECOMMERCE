@@ -1,0 +1,33 @@
+#import "../../fragments/product/CartProduct.graphql"
+
+mutation UpdateCartQuantity($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+	cartLinesUpdate(cartId: $cartId, lines: $lines) {
+		cart {
+			id
+			checkoutUrl
+			lines(first: 250) {
+				nodes {
+					id
+					quantity
+					merchandise {
+						... on ProductVariant {
+							id
+							quantityAvailable
+							selectedOptions {
+								value
+							}
+							product {
+								...CartProduct
+							}
+						}
+					}
+				}
+			}
+			cost {
+				totalAmount {
+					amount
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,139 @@
+.page {
+	@apply py-20;
+}
+.wrapper {
+	@apply font-montserrat;
+}
+.heading {
+	@apply uppercase text-center font-black leading-md mb-8;
+	font-size: 30px;
+}
+.content {
+	@apply flex flex-col gap-4 leading-lg;
+	color: #121212;
+
+	> blockquote > p,
+	> p,
+	> ul > div,
+	> ul > li,
+	> ul > p,
+	> ul > span,
+	> ul > ul {
+		color: #444;
+	}
+
+	a,
+	> span {
+		@apply text-black underline underline-offset-4;
+	}
+
+	a {
+		@apply transition-colors;
+
+		&:hover {
+			color: #6e6e6e;
+		}
+	}
+
+	> h1,
+	> h2,
+	> h3,
+	> h4,
+	> h5 {
+		@apply uppercase;
+	}
+
+	> h1,
+	> h2,
+	> h3,
+	> h4,
+	> h5,
+	> p a,
+	> p b {
+		@apply font-semibold;
+	}
+
+	> blockquote > p {
+		@apply pl-6 border-l-black;
+		font-size: 19px;
+		border-left-width: 3px;
+	}
+
+	> p {
+		font-size: 17px;
+		word-break: break-word;
+	}
+
+	> h1 {
+		font-size: 23px;
+	}
+
+	> h2 {
+		font-size: 20px;
+	}
+
+	> h3 {
+		font-size: 16px;
+	}
+
+	> h4 {
+		@apply font-semibold;
+		font-size: 14px;
+	}
+
+	> h5 {
+		font-size: 12px;
+	}
+
+	> ol,
+	> ul {
+		@apply flex flex-col items-start gap-2;
+	}
+
+	> ul li {
+		margin-left: 17px;
+		list-style: outside;
+	}
+
+	> ol li {
+		@apply ml-5;
+	}
+
+	> ol li {
+		list-style-type: decimal;
+		list-style-position: outside;
+	}
+}
+
+@media (max-width: 1400px) {
+	.page {
+		@apply py-16;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		@apply mb-7;
+		font-size: 27px;
+	}
+}
+
+@media (max-width: 400px) {
+	.page {
+		@apply py-12;
+	}
+	.heading {
+		@apply mb-5;
+		font-size: 25px;
+	}
+	.content {
+		> blockquote > p {
+			@apply pl-5;
+			font-size: 17px;
+		}
+
+		> p {
+			font-size: 16px;
+		}
+	}
+}

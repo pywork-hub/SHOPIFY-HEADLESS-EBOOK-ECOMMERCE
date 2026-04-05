@@ -1,0 +1,17 @@
+fragment Button on Metaobject {
+	theme: field(key: "theme") {
+		value
+	}
+	label: field(key: "label") {
+		value
+	}
+	link: field(key: "link") {
+		value
+	}
+	target: field(key: "target") {
+		value
+	}
+	rel: field(key: "rel") {
+		value
+	}
+}

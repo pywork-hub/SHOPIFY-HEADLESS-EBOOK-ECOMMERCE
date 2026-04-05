@@ -1,0 +1,30 @@
+.collection,
+.content,
+.accordion {
+	@apply py-20;
+
+	& + .banner,
+	& + .collection,
+	& + .content,
+	& + .accordion {
+		@apply pt-0;
+	}
+}
+
+@media (max-width: 1400px) {
+	.banner,
+	.collection,
+	.content,
+	.accordion {
+		@apply py-16;
+	}
+}
+
+@media (max-width: 400px) {
+	.banner,
+	.collection,
+	.content,
+	.accordion {
+		@apply py-14;
+	}
+}

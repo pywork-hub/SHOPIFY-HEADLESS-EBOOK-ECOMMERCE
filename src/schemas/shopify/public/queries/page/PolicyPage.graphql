@@ -1,0 +1,6 @@
+query PolicyPage($slug: String!) {
+	page(handle: $slug) {
+		title
+		body
+	}
+}

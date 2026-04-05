@@ -1,0 +1,46 @@
+.section {
+	@apply bg-black text-white;
+}
+.marquee,
+.items {
+	@apply flex items-center;
+}
+.marquee {
+	@apply py-8;
+}
+.items {
+	@apply gap-12 px-6;
+}
+.item {
+	@apply whitespace-nowrap font-montserrat font-bold uppercase flex items-center gap-12;
+	font-size: 14px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+
+@media (max-width: 800px) {
+	.marquee {
+		@apply py-6;
+	}
+	.items {
+		@apply gap-8 px-4;
+	}
+	.item {
+		@apply gap-8;
+
+		> svg {
+			@apply w-5 h-5;
+		}
+	}
+}
+
+@media (max-width: 400px) {
+	.items {
+		@apply gap-6 px-3;
+	}
+	.item {
+		@apply gap-6;
+	}
+}

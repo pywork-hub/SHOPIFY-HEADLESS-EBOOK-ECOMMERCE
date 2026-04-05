@@ -1,0 +1,33 @@
+.bar {
+	@apply px-8 mb-6;
+	font-size: 14px;
+}
+.note {
+	@apply flex items-center gap-1.5 mb-3;
+	color: #444444;
+
+	> svg {
+		@apply w-5 h-5 stroke-white;
+		fill: #2c8349;
+	}
+}
+.progress {
+	@apply relative h-1.5 rounded-full mb-2;
+	background-color: #ebebeb;
+
+	> span {
+		@apply inline-block h-full absolute left-0 right-0 rounded-full;
+		background-color: #15b049;
+		transition: width 300ms ease-out;
+	}
+}
+.labels {
+	@apply flex items-center justify-between;
+	color: #6e6e6e;
+}
+
+@media (max-width: 600px) {
+	.bar {
+		@apply px-5;
+	}
+}

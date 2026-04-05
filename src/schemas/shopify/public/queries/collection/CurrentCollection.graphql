@@ -1,0 +1,51 @@
+#import "../../fragments/product/Product.graphql"
+#import "../../fragments/product/SchemaProduct.graphql"
+#import "../../fragments/file/Image.graphql"
+#import "../../fragments/file/Video.graphql"
+#import "../../fragments/content/Content.graphql"
+#import "../../fragments/filter/Filter.graphql"
+
+query CurrentCollection($slug: String!, $take: Int!, $after: String) {
+	collection(handle: $slug) {
+		title
+		handle
+		description
+		image {
+			url
+		}
+		banner: metafield(namespace: "collection", key: "banner") {
+			reference {
+				... on MediaImage {
+					...Image
+				}
+				... on Video {
+					...Video
+				}
+			}
+		}
+		opacity: metafield(namespace: "collection", key: "banner_opacity") {
+			value
+		}
+		products(first: $take, after: $after) {
+			nodes {
+				...Product
+			}
+			pageInfo {
+				endCursor
+				hasNextPage
+			}
+		}
+		schemaProducts: products(first: 250) {
+			nodes {
+				...SchemaProduct
+			}
+		}
+		content: metafield(namespace: "collection", key: "content") {
+			reference {
+				... on Metaobject {
+					...Content
+				}
+			}
+		}
+	}
+}

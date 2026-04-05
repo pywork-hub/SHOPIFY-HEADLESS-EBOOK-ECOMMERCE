@@ -1,0 +1,120 @@
+.badge {
+	@apply w-fit uppercase py-2 px-3 bg-black text-white font-montserrat font-bold mb-4;
+	font-size: 14px;
+	border-radius: 5px;
+}
+.name {
+	@apply uppercase font-montserrat font-bold leading-md mb-4;
+	font-size: 28px;
+}
+.format {
+	@apply flex items-center gap-1.5 font-medium mb-5;
+	font-size: 18px;
+	color: var(--color);
+
+	> svg {
+		@apply w-7 h-7;
+	}
+}
+.price {
+	@apply font-montserrat font-semibold flex items-center gap-3 mb-5;
+
+	> span:first-child {
+		@apply font-bold;
+		font-size: 28px;
+	}
+
+	> span:nth-child(2) {
+		@apply line-through font-bold;
+		font-size: 25px;
+		color: #bf2e35;
+	}
+}
+.rating {
+	@apply flex items-center gap-2.5 font-montserrat mb-5;
+}
+.stars {
+	@apply flex items-center gap-0.5;
+
+	> svg {
+		@apply w-7 h-7;
+	}
+}
+.summary {
+	@apply underline underline-offset-4;
+}
+.content,
+.description {
+	@apply leading-xl font-montserrat mb-6;
+	font-size: 15px;
+}
+.notes {
+	@apply flex flex-col items-start gap-3.5 mb-6 leading-lg;
+}
+.note {
+	@apply flex items-center font-medium;
+
+	> svg {
+		@apply w-5 h-5;
+		stroke-width: 2.5px;
+	}
+
+	&:not(:last-child) {
+		@apply gap-2;
+	}
+
+	&:last-child {
+		@apply font-bold;
+		padding-left: 5px;
+		gap: 13px;
+
+		&.green {
+			color: #4fbb4e;
+
+			.indicator {
+				@apply animate-pulseGreen;
+				background-color: #4fbb4e;
+			}
+		}
+
+		&.red {
+			color: #f41a37;
+
+			.indicator {
+				@apply animate-pulseRed;
+				background-color: #f41a37;
+			}
+		}
+	}
+}
+.indicator {
+	@apply w-3 h-3 rounded-full;
+}
+
+@media (max-width: 1200px) {
+	.name {
+		margin-bottom: 18px;
+		font-size: 25px;
+	}
+	.description {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 400px) {
+	.name {
+		font-size: 22px;
+	}
+	.content {
+		font-size: 14px;
+	}
+	.price {
+		> span:first-child {
+			font-size: 25px;
+		}
+
+		> span:nth-child(2) {
+			font-size: 23px;
+		}
+	}
+}

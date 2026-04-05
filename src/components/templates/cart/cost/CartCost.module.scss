@@ -1,0 +1,20 @@
+.cost {
+	@apply py-6 px-8 border-t flex items-center justify-between;
+	font-size: 17px;
+	border-top-color: #e7e7e7;
+
+	&:last-child {
+		@apply font-bold;
+	}
+
+	&:not(:last-child) {
+		color: #444444;
+	}
+}
+
+@media (max-width: 600px) {
+	.cost {
+		@apply px-5;
+		font-size: 16px;
+	}
+}

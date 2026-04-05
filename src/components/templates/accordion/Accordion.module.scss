@@ -1,0 +1,19 @@
+.heading {
+	@apply uppercase mb-4 font-montserrat font-semibold leading-lg;
+	font-size: 28px;
+}
+.accordion > button {
+	@apply font-medium;
+}
+
+@media (max-width: 1000px) {
+	.heading {
+		font-size: 25px;
+	}
+}
+
+@media (max-width: 400px) {
+	.heading {
+		font-size: 21px;
+	}
+}

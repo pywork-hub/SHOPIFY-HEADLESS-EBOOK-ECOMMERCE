@@ -1,0 +1,9 @@
+.marquee {
+	@apply w-full overflow-x-hidden;
+}
+.items {
+	@apply w-fit animate-scroll flex;
+}
+.item {
+	@apply whitespace-nowrap;
+}

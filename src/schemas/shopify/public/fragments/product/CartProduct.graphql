@@ -1,0 +1,36 @@
+fragment CartProduct on Product {
+	id
+	title
+	handle
+	priceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	compareAtPriceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	images(first: 1) {
+		nodes {
+			url(
+				transform: {
+					preferredContentType: WEBP
+					crop: CENTER
+					maxWidth: 300
+					maxHeight: 400
+					scale: 2
+				}
+			)
+			altText
+		}
+	}
+	format: metafield(namespace: "product", key: "format") {
+		reference {
+			... on Metaobject {
+				...Format
+			}
+		}
+	}
+}

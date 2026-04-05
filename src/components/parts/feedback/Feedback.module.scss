@@ -1,0 +1,102 @@
+.feedback {
+	@apply w-full py-8;
+	border-color: #e7e7e7;
+
+	& + .feedback {
+		@apply border-t;
+	}
+
+	&:last-child:not(:first-child) {
+		@apply pb-0;
+	}
+}
+.verified {
+	@apply w-fit py-1.5 px-3 flex items-center gap-1.5 bg-black text-white mb-3;
+	font-size: 15px;
+	border-radius: 5px;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.head {
+	@apply flex items-center mb-3;
+}
+.rating {
+	@apply flex items-center gap-2;
+}
+.summary {
+	@apply font-montserrat font-bold;
+	font-size: 22px;
+}
+.time {
+	@apply relative ml-2.5 pl-2.5;
+	font-size: 15px;
+	color: #6e6e6e;
+
+	&::before {
+		@apply absolute top-0 bottom-0 left-0 my-auto rounded-full;
+		content: '';
+		width: 3px;
+		height: 3px;
+		background-color: #6e6e6e;
+	}
+}
+.stars {
+	@apply flex items-center gap-0.5;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.description {
+	@apply leading-xl;
+	color: #444444;
+}
+.scrollbar {
+	@apply mt-5;
+}
+.track {
+	@apply h-1.5 mt-3.5;
+	background-color: #ebebeb;
+}
+.thumb {
+	@apply bg-black;
+}
+.pictures {
+	@apply flex items-start gap-2;
+}
+.picture {
+	max-width: calc(100% / 4 - 6px);
+	min-width: calc(100% / 4 - 6px);
+}
+.media {
+	@apply relative;
+	padding-top: 140%;
+	border-radius: 5px;
+
+	> img {
+		@apply file-like-bg;
+		border-radius: inherit;
+	}
+}
+
+@media (max-width: 1000px) {
+	.picture {
+		max-width: calc(100% / 3 - 6px);
+		min-width: calc(100% / 3 - 6px);
+	}
+}
+
+@media (max-width: 800px) {
+	.picture {
+		max-width: calc(50% - 4px);
+		min-width: calc(50% - 4px);
+	}
+}
+
+@media (max-width: 600px) {
+	.picture {
+		@apply min-w-full max-w-full;
+	}
+}

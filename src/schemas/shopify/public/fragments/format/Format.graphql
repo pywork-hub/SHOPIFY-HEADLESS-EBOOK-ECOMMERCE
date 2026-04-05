@@ -1,0 +1,11 @@
+fragment Format on Metaobject {
+	icon: field(key: "icon") {
+		value
+	}
+	label: field(key: "label") {
+		value
+	}
+	color: field(key: "color") {
+		value
+	}
+}

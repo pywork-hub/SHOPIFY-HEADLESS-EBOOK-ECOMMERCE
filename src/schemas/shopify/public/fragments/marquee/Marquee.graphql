@@ -1,0 +1,16 @@
+#import "./MarqueeItem.graphql"
+
+fragment Marquee on Metaobject {
+	count: field(key: "count") {
+		value
+	}
+	items: field(key: "items") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...MarqueeItem
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,11 @@
+.item,
+.link {
+	@apply flex;
+}
+.link {
+	@apply transition-transform;
+
+	&:hover {
+		@apply -translate-y-1;
+	}
+}

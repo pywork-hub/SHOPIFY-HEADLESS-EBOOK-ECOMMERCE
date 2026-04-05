@@ -1,0 +1,53 @@
+.collection {
+	@apply w-full text-white;
+}
+.link {
+	@apply w-full h-full relative flex items-end justify-start overflow-hidden;
+	padding-top: 125%;
+
+	> video,
+	> img {
+		@apply file-like-bg -z-2 transition-transform;
+	}
+
+	&:hover {
+		> video,
+		> img {
+			transform: scale(1.02);
+		}
+	}
+}
+.box {
+	@apply absolute py-8 px-9 flex flex-col items-start gap-1;
+}
+.heading {
+	@apply uppercase font-montserrat font-bold leading-md;
+	font-size: 24px;
+}
+.description {
+	@apply leading-lg;
+}
+.overlay {
+	@apply w-full h-full absolute top-0 bottom-0 left-0 right-0 -z-1;
+}
+
+@media (max-width: 1500px) {
+	.box {
+		@apply py-6 px-8;
+	}
+	.heading {
+		font-size: 22px;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 21px;
+	}
+}
+
+@media (max-width: 400px) {
+	.box {
+		@apply py-5 px-7;
+	}
+}

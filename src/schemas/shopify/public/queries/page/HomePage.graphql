@@ -1,0 +1,33 @@
+#import "../../fragments/slider/Slider.graphql"
+#import "../../fragments/banner/Banner.graphql"
+#import "../../fragments/marquee/Marquee.graphql"
+#import "../../fragments/accordion/Accordion.graphql"
+
+query HomePage {
+	home: metaobject(handle: { handle: "page", type: "home_page" }) {
+		body: field(key: "body") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						type
+
+						# BANNER
+						...Banner
+
+						# COLLECTION
+						...Slider
+
+						# MARQUEE
+						...Marquee
+
+						# ACCORDION
+						...Accordion
+
+						# CONTENT
+						...Content
+					}
+				}
+			}
+		}
+	}
+}

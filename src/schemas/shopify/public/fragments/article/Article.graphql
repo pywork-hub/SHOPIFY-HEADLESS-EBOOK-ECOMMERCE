@@ -1,0 +1,22 @@
+#import "../file/Image.graphql"
+#import "../file/Video.graphql"
+
+fragment Article on Metaobject {
+	handle
+	heading: field(key: "card_heading") {
+		value
+	}
+	excerpt: field(key: "excerpt") {
+		value
+	}
+	poster: field(key: "poster") {
+		reference {
+			... on MediaImage {
+				...Image
+			}
+			... on Video {
+				...Video
+			}
+		}
+	}
+}

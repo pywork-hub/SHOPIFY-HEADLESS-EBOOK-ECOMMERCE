@@ -1,0 +1,21 @@
+fragment Marketplace on Metaobject {
+	id
+	icon: field(key: "icon") {
+		value
+	}
+	label: field(key: "label") {
+		value
+	}
+	backgroundColor: field(key: "background_color") {
+		value
+	}
+	backgroundHoverColor: field(key: "background_hover_color") {
+		value
+	}
+	color: field(key: "color") {
+		value
+	}
+	hoverColor: field(key: "hover_color") {
+		value
+	}
+}

@@ -1,0 +1,6 @@
+fragment Image on MediaImage {
+	image {
+		url
+		altText
+	}
+}

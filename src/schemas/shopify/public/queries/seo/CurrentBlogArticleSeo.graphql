@@ -1,0 +1,13 @@
+#import "../../fragments/seo/Seo.graphql"
+
+query CurrentBlogArticleSeo($slug: String!) {
+	article: metaobject(handle: { handle: $slug, type: "blog_article" }) {
+		seo: field(key: "seo") {
+			reference {
+				... on Metaobject {
+					...Seo
+				}
+			}
+		}
+	}
+}

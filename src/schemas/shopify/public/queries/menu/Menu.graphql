@@ -1,0 +1,26 @@
+query Menu {
+	header: menu(handle: "custom-header") {
+		items {
+			title
+			url
+			items {
+				title
+				url
+				items {
+					title
+					url
+				}
+			}
+		}
+	}
+	footer: menu(handle: "custom-footer") {
+		items {
+			title
+			url
+			items {
+				title
+				url
+			}
+		}
+	}
+}

@@ -1,0 +1,26 @@
+.button {
+	&.light {
+		@apply button-light;
+	}
+
+	&.dark {
+		@apply button-dark;
+	}
+
+	&.gray {
+		@apply button-gray;
+	}
+
+	&.outline_light {
+		@apply button-outline-light;
+	}
+
+	&.outline_dark {
+		@apply button-outline-dark;
+	}
+
+	&.outline_light,
+	&.outline_dark {
+		@apply border-2;
+	}
+}

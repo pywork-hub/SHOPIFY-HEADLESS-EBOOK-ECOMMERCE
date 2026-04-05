@@ -1,0 +1,20 @@
+#import "../../fragments/article/Article.graphql"
+
+query BlogPageArticles($take: Int!, $after: String, $sort: String!) {
+	articles: metaobjects(
+		first: $take
+		after: $after
+		sortKey: $sort
+		type: "blog_article"
+	) {
+		nodes {
+			... on Metaobject {
+				...Article
+			}
+		}
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+	}
+}

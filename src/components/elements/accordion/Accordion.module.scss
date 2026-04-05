@@ -1,0 +1,59 @@
+.accordion {
+	@apply font-montserrat;
+	font-size: 15px;
+
+	&:last-child {
+		@apply border-b border-b-black/10;
+	}
+}
+.trigger {
+	@apply w-full uppercase text-left py-4 flex items-center justify-between gap-8 font-montserrat border-t leading-lg border-t-black/10;
+
+	> svg {
+		@apply w-5 h-5 transition-transform;
+	}
+
+	&.active > svg {
+		@apply rotate-180;
+	}
+}
+.description {
+	@apply animate-fade flex flex-col items-start gap-2.5 pb-4 leading-xl;
+
+	a {
+		@apply font-bold underline underline-offset-4;
+	}
+
+	> ol,
+	> ul {
+		@apply flex flex-col items-start gap-2;
+	}
+
+	> ul li {
+		margin-left: 17px;
+		list-style: outside;
+	}
+
+	> ol li {
+		@apply ml-5;
+	}
+
+	> ol li {
+		list-style-type: decimal;
+		list-style-position: outside;
+	}
+}
+
+@media (max-width: 400px) {
+	.description {
+		font-size: 14px;
+
+		> ul li {
+			margin-left: 15px;
+		}
+
+		> ol li {
+			@apply ml-4;
+		}
+	}
+}

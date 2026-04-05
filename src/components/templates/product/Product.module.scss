@@ -1,0 +1,58 @@
+.wrapper {
+	@apply flex items-start gap-16;
+}
+.info {
+	@apply w-full overflow-hidden;
+}
+.methods {
+	@apply flex justify-center flex-wrap gap-2.5 mt-6;
+
+	svg {
+		@apply w-10;
+	}
+}
+.accordions {
+	@apply mt-8;
+}
+.accordion > button {
+	@apply font-semibold;
+}
+
+@media (max-width: 1400px) {
+	.wrapper {
+		@apply gap-12;
+	}
+	.info {
+		width: calc(45% - 24px);
+	}
+}
+
+@media (max-width: 1200px) {
+	.wrapper {
+		@apply gap-10;
+	}
+	.info {
+		width: calc(45% - 20px);
+	}
+}
+
+@media (max-width: 1000px) {
+	.wrapper {
+		@apply flex-col gap-8;
+	}
+	.info {
+		@apply w-full overflow-visible;
+	}
+}
+
+@media (max-width: 800px) {
+	.wrapper {
+		@apply gap-6;
+	}
+}
+
+@media (max-width: 400px) {
+	.methods {
+		@apply gap-2;
+	}
+}

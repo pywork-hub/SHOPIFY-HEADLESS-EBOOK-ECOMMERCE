@@ -1,0 +1,106 @@
+#import "../../fragments/file/Image.graphql"
+#import "../../fragments/file/Video.graphql"
+#import "../../fragments/button/Button.graphql"
+#import "../../fragments/slider/Slider.graphql"
+#import "../../fragments/accordion/Accordion.graphql"
+#import "../../fragments/article/Article.graphql"
+
+query CurrentBlogArticle($slug: String!, $take: Int!) {
+	article: metaobject(handle: { handle: $slug, type: "blog_article" }) {
+		updatedAt
+		heading: field(key: "heading") {
+			value
+		}
+		intro: field(key: "intro") {
+			value
+		}
+		banner: field(key: "banner") {
+			reference {
+				... on MediaImage {
+					...Image
+				}
+				... on Video {
+					...Video
+				}
+			}
+		}
+		categories: field(key: "categories") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						name: field(key: "name") {
+							value
+						}
+						handle
+					}
+				}
+			}
+		}
+		tags: field(key: "tags") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						name: field(key: "name") {
+							value
+						}
+						handle
+					}
+				}
+			}
+		}
+		content: field(key: "content") {
+			value
+		}
+		buttons: field(key: "buttons") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						...Button
+					}
+				}
+			}
+		}
+		files: field(key: "files") {
+			references(first: 250) {
+				nodes {
+					... on MediaImage {
+						...Image
+					}
+					... on Video {
+						...Video
+					}
+				}
+			}
+		}
+		collections: field(key: "collections") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						...Slider
+					}
+				}
+			}
+		}
+		accordions: field(key: "accordions") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						...Accordion
+					}
+				}
+			}
+		}
+		publishedAt: field(key: "published_at") {
+			value
+		}
+		relatedArticles: field(key: "related_articles") {
+			references(first: $take) {
+				nodes {
+					... on Metaobject {
+						...Article
+					}
+				}
+			}
+		}
+	}
+}

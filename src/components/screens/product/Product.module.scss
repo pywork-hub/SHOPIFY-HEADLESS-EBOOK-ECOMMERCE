@@ -1,0 +1,40 @@
+.collection,
+.product,
+.accordion {
+	@apply py-20;
+
+	& + .collection,
+	& + .product,
+	& + .accordion {
+		@apply pt-0;
+	}
+}
+.content {
+	@apply pt-16 pb-20 border-t;
+	border-top-color: #f5f5f5;
+}
+
+@media (max-width: 1400px) {
+	.collection,
+	.product,
+	.accordion {
+		@apply py-16;
+	}
+	.content {
+		@apply pt-14 pb-16;
+	}
+}
+
+@media (max-width: 1000px) {
+	.product {
+		@apply pt-0;
+	}
+}
+
+@media (max-width: 400px) {
+	.collection,
+	.content,
+	.accordion {
+		@apply py-14;
+	}
+}

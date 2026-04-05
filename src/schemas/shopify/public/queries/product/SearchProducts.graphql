@@ -1,0 +1,25 @@
+#import "../../fragments/product/Product.graphql"
+
+query SearchProducts(
+	$take: Int!
+	$after: String
+	$query: String
+	$sort: ProductSortKeys!
+	$reverse: Boolean!
+) {
+	products(
+		first: $take
+		after: $after
+		query: $query
+		sortKey: $sort
+		reverse: $reverse
+	) {
+		nodes {
+			...Product
+		}
+		pageInfo {
+			endCursor
+			hasNextPage
+		}
+	}
+}

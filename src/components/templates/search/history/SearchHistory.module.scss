@@ -1,0 +1,46 @@
+.column {
+	@apply w-full;
+	max-width: calc(50% - 20px);
+}
+.clear {
+	@apply button-gray py-3 px-5;
+	font-size: 13px;
+}
+.track {
+	@apply h-1.5 mt-2.5;
+	background-color: #ebebeb;
+}
+.scrollbar {
+	@apply mb-4;
+}
+.thumb {
+	@apply bg-black;
+}
+.list {
+	@apply flex gap-2;
+}
+.item {
+	min-width: calc(100% / 7 - 7px);
+	max-width: calc(100% / 7 - 7px);
+}
+.product {
+	@apply relative w-full h-full flex overflow-hidden;
+	padding-top: 140%;
+
+	> img {
+		@apply file-like-bg scale-105;
+	}
+}
+.empty {
+	color: #6e6e6e;
+}
+
+@media (max-width: 1000px) {
+	.item {
+		min-width: 65px;
+		max-width: 65px;
+	}
+	.column {
+		@apply max-w-full;
+	}
+}

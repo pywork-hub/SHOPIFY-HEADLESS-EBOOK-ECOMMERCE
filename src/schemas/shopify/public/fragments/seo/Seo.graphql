@@ -1,0 +1,8 @@
+fragment Seo on Metaobject {
+	title: field(key: "title") {
+		value
+	}
+	description: field(key: "description") {
+		value
+	}
+}

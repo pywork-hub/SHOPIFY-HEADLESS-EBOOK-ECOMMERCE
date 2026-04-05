@@ -1,0 +1,16 @@
+#import "../../fragments/seo/Seo.graphql"
+
+query PageSeo($slug: String!) {
+	page: metaobject(handle: { handle: $slug, type: "page" }) {
+		seo: field(key: "seo") {
+			reference {
+				... on Metaobject {
+					...Seo
+				}
+			}
+		}
+		priority: field(key: "priority") {
+			value
+		}
+	}
+}

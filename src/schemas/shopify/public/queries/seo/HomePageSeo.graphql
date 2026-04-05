@@ -1,0 +1,13 @@
+#import "../../fragments/seo/Seo.graphql"
+
+query HomePageSeo {
+	home: metaobject(handle: { handle: "page", type: "home_page" }) {
+		seo: field(key: "seo") {
+			reference {
+				... on Metaobject {
+					...Seo
+				}
+			}
+		}
+	}
+}

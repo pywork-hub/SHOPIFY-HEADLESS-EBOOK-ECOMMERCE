@@ -1,0 +1,8 @@
+fragment Content on Metaobject {
+	heading: field(key: "heading") {
+		value
+	}
+	description: field(key: "description") {
+		value
+	}
+}

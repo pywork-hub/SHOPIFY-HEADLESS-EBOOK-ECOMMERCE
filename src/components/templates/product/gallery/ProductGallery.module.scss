@@ -1,0 +1,80 @@
+.gallery {
+	@apply relative;
+	min-width: 700px;
+}
+.close {
+	@apply w-12 h-12 absolute top-4 right-4 flex items-center justify-center z-1 rounded-full bg-white;
+
+	> svg {
+		@apply animate-fade w-6 h-6;
+	}
+}
+.slider {
+	@apply w-full;
+}
+.slide {
+	@apply min-w-full max-w-full h-full relative overflow-hidden;
+	padding-top: 140%;
+
+	> img {
+		@apply file-like-bg scale-105;
+	}
+}
+.prev,
+.next {
+	@apply w-12 h-12 absolute top-0 bottom-0 z-1 my-auto rounded-full bg-white;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+
+	&:disabled {
+		@apply hidden;
+	}
+}
+.prev {
+	@apply left-4;
+}
+.next {
+	@apply right-4;
+}
+.progress {
+	@apply hidden;
+}
+
+@media (max-width: 1400px) {
+	.gallery {
+		min-width: auto;
+		width: calc(55% - 24px);
+	}
+}
+
+@media (max-width: 1200px) {
+	.gallery {
+		width: calc(55% - 20px);
+	}
+}
+
+@media (max-width: 1000px) {
+	.gallery {
+		@apply -ml-6;
+		width: calc(100% + 3rem);
+	}
+	.zoom {
+		@apply animate-fade w-screen h-screen fixed top-0 bottom-0 left-0 right-0 z-2 select-none;
+	}
+	.prev,
+	.next {
+		@apply hidden;
+	}
+	.progress {
+		@apply absolute bottom-6 left-0 right-0 mx-auto flex;
+	}
+}
+
+@media (max-width: 400px) {
+	.gallery {
+		@apply -ml-5;
+		width: calc(100% + 2.5rem);
+	}
+}

@@ -1,0 +1,11 @@
+query AmazonReviewRedirect($slug: String!) {
+	redirect: metaobject(
+		handle: { handle: $slug, type: "amazon_review_redirect" }
+	) {
+		... on Metaobject {
+			asin: field(key: "asin") {
+				value
+			}
+		}
+	}
+}

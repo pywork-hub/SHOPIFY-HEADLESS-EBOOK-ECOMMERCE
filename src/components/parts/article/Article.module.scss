@@ -1,0 +1,34 @@
+.article {
+	@apply w-full;
+}
+.link {
+	@apply w-full h-full;
+}
+.media {
+	@apply relative;
+	padding-top: 125%;
+
+	> video,
+	> img {
+		@apply file-like-bg;
+	}
+}
+.details {
+	@apply pt-5 pr-3;
+}
+.name {
+	@apply uppercase font-montserrat font-bold mb-1.5 leading-md;
+	font-size: 20px;
+}
+.excerpt {
+	@apply leading-lg;
+}
+
+@media (max-width: 1400px) {
+	.details {
+		@apply pt-4;
+	}
+	.name {
+		font-size: 17px;
+	}
+}

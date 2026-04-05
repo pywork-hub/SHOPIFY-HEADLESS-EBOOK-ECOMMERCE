@@ -1,0 +1,33 @@
+#import "../../fragments/article/Article.graphql"
+#import "../../fragments/content/Content.graphql"
+
+query CurrentBlogTag($slug: String!, $take: Int!) {
+	tag: metaobject(handle: { handle: $slug, type: "blog_tag" }) {
+		heading: field(key: "heading") {
+			value
+		}
+		description: field(key: "description") {
+			value
+		}
+		articles: field(key: "articles") {
+			references(first: $take) {
+				nodes {
+					... on Metaobject {
+						...Article
+					}
+				}
+				pageInfo {
+					hasNextPage
+					endCursor
+				}
+			}
+		}
+		content: field(key: "content") {
+			reference {
+				... on Metaobject {
+					...Content
+				}
+			}
+		}
+	}
+}

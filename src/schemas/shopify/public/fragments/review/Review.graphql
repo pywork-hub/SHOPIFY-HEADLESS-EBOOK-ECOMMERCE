@@ -1,0 +1,15 @@
+#import "../file/Image.graphql"
+#import "../file/Video.graphql"
+
+fragment Review on Metaobject {
+	file: field(key: "file") {
+		reference {
+			... on MediaImage {
+				...Image
+			}
+			... on Video {
+				...Video
+			}
+		}
+	}
+}

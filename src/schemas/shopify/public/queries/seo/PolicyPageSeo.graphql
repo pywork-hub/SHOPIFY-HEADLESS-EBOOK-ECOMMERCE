@@ -1,0 +1,8 @@
+query PolicyPageSeo($slug: String!) {
+	page(handle: $slug) {
+		seo {
+			title
+			description
+		}
+	}
+}

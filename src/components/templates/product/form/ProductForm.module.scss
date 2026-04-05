@@ -1,0 +1,117 @@
+.box {
+	@apply mb-6;
+}
+.items {
+	@apply p-6 flex flex-wrap gap-1.5 border transition-colors;
+	border-radius: 4px;
+	border-color: #ebebeb;
+
+	&.errored {
+		border-color: #d54537;
+	}
+}
+.item {
+	@apply w-full;
+	max-width: calc(100% / 6 - 5px);
+}
+.size {
+	@apply w-full h-12 uppercase px-2 flex items-center justify-center;
+	font-size: 14px;
+	border-radius: 5px;
+
+	&.active {
+		&:hover,
+		&.picked {
+			@apply bg-black text-white;
+		}
+	}
+
+	&.inactive {
+		@apply line-through;
+	}
+}
+.error {
+	@apply animate-fade font-bold text-center mt-3.5;
+	font-size: 14px;
+	color: #bf2e35;
+}
+.cart,
+.button {
+	@apply w-full px-4 gap-2.5;
+	height: 3.75rem;
+	font-size: 15px;
+}
+.button {
+	@apply uppercase font-montserrat flex items-center justify-center font-bold rounded-full transition-colors;
+	background-color: var(--bg);
+	color: var(--color);
+
+	& + .button,
+	& + .cart {
+		@apply mt-1.5;
+	}
+
+	> svg {
+		@apply w-9 h-9;
+	}
+
+	&:hover {
+		background-color: var(--hover-bg);
+		color: var(--hover-color);
+	}
+}
+.cart {
+	@apply button-dark;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.amazon {
+	background-color: #fea723;
+
+	&:hover {
+		background-color: #ffbc04;
+	}
+}
+.apple {
+	@apply bg-black text-white;
+
+	&:hover {
+		background-color: #1b1b1b;
+	}
+
+	> svg {
+		@apply fill-white;
+	}
+}
+.loader {
+	@apply w-7 h-7 border-4;
+	border-color: #777;
+	border-left-color: #fff;
+}
+
+@media (max-width: 1200px) {
+	.items {
+		@apply p-5;
+	}
+	.size {
+		@apply h-11;
+	}
+}
+
+@media (max-width: 1000px) {
+	.cart.fixed,
+	.button.fixed {
+		@apply animate-fade sticky bottom-2.5 left-0 right-0;
+	}
+}
+
+@media (max-width: 500px) {
+	.items {
+		@apply p-4;
+	}
+	.item {
+		max-width: calc(100% / 3 - 4px);
+	}
+}

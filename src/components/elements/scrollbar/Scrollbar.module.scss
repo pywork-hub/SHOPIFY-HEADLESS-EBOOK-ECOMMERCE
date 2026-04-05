@@ -1,0 +1,30 @@
+.container {
+	@apply w-full overflow-hidden;
+}
+.box {
+	@apply overflow-auto;
+	scrollbar-width: none;
+
+	&.horizontal {
+		@apply whitespace-nowrap;
+	}
+
+	&::-webkit-scrollbar {
+		@apply hidden;
+	}
+}
+.track {
+	@apply relative pointer-events-none rounded-full;
+
+	&.vertical {
+		@apply h-full;
+	}
+
+	&.horizontal {
+		@apply w-full;
+	}
+}
+.thumb {
+	@apply h-full select-none absolute cursor-grab pointer-events-auto transition-colors;
+	border-radius: inherit;
+}

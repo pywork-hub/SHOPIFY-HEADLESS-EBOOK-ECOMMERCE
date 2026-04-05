@@ -1,0 +1,36 @@
+#import "../../fragments/marquee/Marquee.graphql"
+#import "../../fragments/social/SocialItem.graphql"
+#import "../../fragments/cart/Cart.graphql"
+#import "../../fragments/search/Search.graphql"
+
+query Settings {
+	header: metaobject(handle: { handle: "header", type: "header" }) {
+		marquee: field(key: "marquee") {
+			reference {
+				... on Metaobject {
+					...Marquee
+				}
+			}
+		}
+	}
+	cart: metaobject(handle: { handle: "cart", type: "cart" }) {
+		...Cart
+	}
+	search: metaobject(handle: { handle: "search", type: "search" }) {
+		...Search
+	}
+	settings: metaobject(handle: { handle: "settings", type: "settings" }) {
+		cookiesPopup: field(key: "cookies_popup") {
+			value
+		}
+		socialItems: field(key: "social_items") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						...SocialItem
+					}
+				}
+			}
+		}
+	}
+}

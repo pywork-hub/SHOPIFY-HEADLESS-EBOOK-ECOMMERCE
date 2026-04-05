@@ -1,0 +1,8 @@
+fragment MarqueeItem on Metaobject {
+	icon: field(key: "icon") {
+		value
+	}
+	heading: field(key: "heading") {
+		value
+	}
+}

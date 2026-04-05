@@ -1,0 +1,44 @@
+.container {
+	@apply w-full;
+	padding-left: 60px;
+	padding-right: 60px;
+
+	&.screen {
+		@apply px-0;
+	}
+
+	&.md,
+	&.sm {
+		@apply mx-auto;
+	}
+
+	&.md {
+		max-width: 1560px;
+	}
+
+	&.sm {
+		max-width: 1220px;
+	}
+}
+
+@media (max-width: 1500px) {
+	.container {
+		@apply px-10;
+	}
+}
+
+@media (max-width: 1000px) {
+	.container {
+		@apply px-6;
+	}
+}
+
+@media (max-width: 400px) {
+	.container {
+		&.full,
+		&.md,
+		&.sm {
+			@apply px-5;
+		}
+	}
+}

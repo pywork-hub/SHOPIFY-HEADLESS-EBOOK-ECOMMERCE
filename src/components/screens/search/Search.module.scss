@@ -1,0 +1,81 @@
+.section {
+	@apply flex items-center py-20;
+	flex: 1;
+}
+.heading,
+.empty {
+	@apply text-center;
+}
+.heading {
+	@apply font-montserrat font-black leading-md mb-10;
+	font-size: 34px;
+
+	> span {
+		@apply uppercase;
+	}
+}
+.products {
+	@apply flex flex-wrap gap-x-3 gap-y-10;
+}
+.product {
+	max-width: calc(100% / 4 - 9px);
+}
+.empty {
+	@apply leading-lg flex items-center justify-center;
+	height: 300px;
+}
+
+@media (max-width: 1600px) {
+	.product {
+		max-width: calc(100% / 4 - 9px);
+	}
+}
+
+@media (max-width: 1400px) {
+	.section {
+		@apply pt-14 pb-16;
+	}
+}
+
+@media (max-width: 1200px) {
+	.product {
+		max-width: calc(100% / 3 - 8px);
+	}
+}
+
+@media (max-width: 1000px) {
+	.heading {
+		@apply mb-8;
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 28px;
+	}
+	.products {
+		@apply gap-x-2 gap-y-6;
+	}
+	.product {
+		max-width: calc(50% - 4px);
+	}
+}
+
+@media (max-width: 500px) {
+	.products {
+		@apply gap-y-8;
+	}
+	.product {
+		@apply max-w-full;
+	}
+}
+
+@media (max-width: 400px) {
+	.section {
+		@apply pt-12 pb-14;
+	}
+	.heading {
+		@apply mb-6;
+		font-size: 25px;
+	}
+}

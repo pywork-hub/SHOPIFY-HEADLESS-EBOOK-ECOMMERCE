@@ -1,0 +1,81 @@
+.overlay {
+	@apply animate-fade fixed top-0 bottom-0 left-0 right-0 z-3 flex justify-end bg-black/80;
+}
+.cart {
+	@apply animate-slideFromRight w-full h-full flex flex-col bg-white;
+	max-width: 500px;
+}
+.trigger {
+	@apply relative p-2.5;
+
+	> svg {
+		@apply w-6 h-6;
+	}
+}
+.count {
+	@apply animate-fade absolute top-1 right-0.5 flex items-center justify-center rounded-full font-bold bg-black text-white;
+	width: 18px;
+	height: 18px;
+	font-size: 9px;
+	box-shadow: 0 0 0.6rem 0 rgba(0, 0, 0, 0.0983);
+}
+.head {
+	@apply px-8 flex items-center justify-between py-6;
+}
+.head,
+.content {
+	@apply overflow-hidden;
+}
+.heading {
+	@apply uppercase font-montserrat font-bold;
+	font-size: 17px;
+}
+.close > svg {
+	@apply w-7 h-7;
+}
+.content {
+	@apply h-full overflow-auto;
+	padding-bottom: 125px;
+}
+.layer {
+	@apply animate-fade absolute top-0 bottom-0 left-0 right-0 z-1 flex items-center justify-center bg-black/50;
+}
+.loader {
+	@apply w-10 h-10 border-4;
+	border-color: #e6e6e6;
+	border-left-color: #121212;
+}
+
+@media (max-width: 1000px) {
+	.head {
+		@apply min-h-20;
+	}
+	.overlay {
+		@apply items-end;
+	}
+	.cart {
+		@apply animate-slideFromBottom max-w-full h-auto;
+		min-height: 85vh;
+		max-height: 85vh;
+		border-top-left-radius: 15px;
+		border-top-right-radius: 15px;
+	}
+	.content {
+		padding-bottom: 85px;
+	}
+}
+
+@media (max-width: 600px) {
+	.head {
+		@apply px-5;
+	}
+	.content {
+		padding-bottom: 75px;
+	}
+}
+
+@media (max-width: 400px) {
+	.trigger {
+		@apply p-2;
+	}
+}

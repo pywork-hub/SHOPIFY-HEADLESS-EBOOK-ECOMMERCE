@@ -1,0 +1,128 @@
+.navigation,
+.list,
+.list > .item,
+.list > .item > .link {
+	@apply h-full;
+}
+.list {
+	@apply flex items-center;
+	font-size: 15px;
+
+	> .item {
+		&:hover .dropdown.parent {
+			@apply flex;
+		}
+
+		> .link {
+			@apply px-7;
+
+			> span {
+				@apply relative h-full flex items-center;
+
+				&::before {
+					@apply w-0 h-0.5 absolute bottom-0 left-1/2 right-1/2 bg-black transition-all;
+					content: '';
+				}
+			}
+		}
+	}
+}
+.list > .item > .link,
+.heading {
+	@apply uppercase font-montserrat font-bold;
+}
+.heading {
+	font-size: 18px;
+}
+.dropdown {
+	@apply w-full;
+
+	&.child,
+	.item {
+		@apply flex flex-col items-start gap-2.5;
+	}
+
+	.link {
+		@apply font-medium transition-colors hover:text-black;
+		font-size: 16px;
+		color: #53565a;
+	}
+
+	&.parent {
+		@apply hidden absolute left-0 right-0 z-3 py-10 flex-wrap gap-x-28 gap-y-14 border-y shadow-sm bg-white;
+		padding-left: 60px;
+		padding-right: 60px;
+		border-top-color: #e7e7e7;
+		border-bottom-color: #e7e7e7;
+	}
+}
+
+@media (max-width: 1500px) {
+	.dropdown.parent {
+		@apply px-10;
+	}
+}
+
+@media (max-width: 1000px) {
+	.dropdown.parent {
+		@apply px-6;
+	}
+}
+
+@media (max-width: 800px) {
+	.navigation {
+		@apply px-6;
+		height: 65px;
+		background-color: #fdfdfd;
+	}
+	.dropdown.parent {
+		@apply flex-col justify-start flex-nowrap py-8 gap-x-0 gap-y-8 overflow-y-auto;
+		height: calc(100% - 140px);
+	}
+	.list {
+		@apply justify-center gap-6;
+
+		> .item {
+			> .link {
+				@apply px-3;
+			}
+
+			&.active {
+				> .link > span::before {
+					@apply w-full left-0 right-0;
+				}
+
+				.dropdown {
+					@apply flex;
+				}
+			}
+
+			&:hover {
+				> .link > span::before {
+					@apply w-full left-0 right-0;
+				}
+
+				.dropdown {
+					@apply flex;
+				}
+			}
+		}
+	}
+	.link > span::before {
+		@apply content-none;
+	}
+}
+
+@media (max-width: 400px) {
+	.dropdown.parent {
+		@apply px-5;
+		height: calc(100% - 135px);
+	}
+	.list {
+		@apply gap-4;
+
+		> .item > .link > span {
+			@apply pt-6 pb-5;
+		}
+	}
+}

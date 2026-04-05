@@ -1,0 +1,13 @@
+query Page($slug: String!) {
+	page: metaobject(handle: { handle: $slug, type: "page" }) {
+		heading: field(key: "heading") {
+			value
+		}
+		content: field(key: "content") {
+			value
+		}
+		priority: field(key: "priority") {
+			value
+		}
+	}
+}

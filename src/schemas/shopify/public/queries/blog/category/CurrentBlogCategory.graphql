@@ -1,0 +1,45 @@
+#import "../../fragments/article/Article.graphql"
+#import "../../fragments/content/Content.graphql"
+
+query CurrentBlogCategory($slug: String!, $take: Int!) {
+	category: metaobject(handle: { handle: $slug, type: "blog_category" }) {
+		heading: field(key: "heading") {
+			value
+		}
+		description: field(key: "description") {
+			value
+		}
+		tags: field(key: "tags") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						name: field(key: "name") {
+							value
+						}
+						handle
+					}
+				}
+			}
+		}
+		articles: field(key: "articles") {
+			references(first: $take) {
+				nodes {
+					... on Metaobject {
+						...Article
+					}
+				}
+				pageInfo {
+					hasNextPage
+					endCursor
+				}
+			}
+		}
+		content: field(key: "content") {
+			reference {
+				... on Metaobject {
+					...Content
+				}
+			}
+		}
+	}
+}

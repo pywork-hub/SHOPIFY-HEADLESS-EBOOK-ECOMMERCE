@@ -1,0 +1,14 @@
+fragment SocialItem on Metaobject {
+	link: field(key: "link") {
+		value
+	}
+	icon: field(key: "icon") {
+		value
+	}
+	target: field(key: "target") {
+		value
+	}
+	rel: field(key: "rel") {
+		value
+	}
+}

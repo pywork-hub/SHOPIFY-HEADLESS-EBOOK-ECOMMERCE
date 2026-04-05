@@ -1,0 +1,110 @@
+.items {
+	@apply pb-6 px-8 flex flex-col gap-6;
+}
+.item {
+	@apply flex gap-3;
+}
+.preview {
+	@apply w-full;
+	min-width: 125px;
+	max-width: 125px;
+}
+.link {
+	@apply relative w-full h-full flex overflow-hidden;
+	padding-top: 140%;
+
+	> img {
+		@apply file-like-bg scale-105;
+	}
+}
+.details {
+	@apply w-full flex flex-col justify-between overflow-hidden;
+}
+.box {
+	@apply font-montserrat mb-4;
+}
+.name,
+.type > span {
+	@apply text-ellipsis;
+}
+.name {
+	@apply font-semibold mb-2;
+}
+.variant {
+	@apply flex items-center gap-1 font-medium mb-3;
+	font-size: 15px;
+	color: #53565a;
+}
+.format {
+	@apply flex items-center gap-1 font-medium;
+	color: var(--color);
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.price {
+	@apply flex items-end gap-1.5;
+
+	> span:first-child {
+		@apply font-bold;
+	}
+
+	> span:nth-child(2) {
+		@apply line-through font-medium;
+		color: #bf2e35;
+	}
+}
+.actions {
+	@apply flex items-center justify-between;
+}
+.remove {
+	@apply w-10 h-10 flex items-center justify-center rounded-full transition-colors;
+	background-color: #f5f5f5;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+
+	&:hover {
+		background-color: #ebebeb;
+	}
+}
+.quantity {
+	@apply relative py-3 pl-3 flex items-center gap-1 transition-colors;
+	border-radius: 4px;
+
+	> span {
+		@apply font-bold;
+		font-size: 15px;
+	}
+
+	> svg {
+		@apply w-5 h-5;
+		stroke-width: 2.5px;
+	}
+
+	&:hover {
+		color: #434343;
+	}
+}
+.select {
+	@apply cursor-pointer absolute top-0 bottom-0 left-0 right-0 appearance-none opacity-0 bg-transparent;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+
+	> option {
+		@apply font-normal;
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 600px) {
+	.items {
+		@apply px-5;
+	}
+	.preview {
+		min-width: 110px;
+		max-width: 110px;
+	}
+}

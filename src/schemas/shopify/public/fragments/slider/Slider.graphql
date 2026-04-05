@@ -1,0 +1,107 @@
+#import "../button/Button.graphql"
+#import "../article/Article.graphql"
+#import "../network/Network.graphql"
+#import "../review/Review.graphql"
+#import "../image/Image.graphql"
+#import "../video/Video.graphql"
+
+fragment Slider on Metaobject {
+	heading: field(key: "heading") {
+		value
+	}
+	description: field(key: "description") {
+		value
+	}
+	button: field(key: "button") {
+		reference {
+			... on Metaobject {
+				...Button
+			}
+		}
+	}
+	products: field(key: "products") {
+		references(first: 250) {
+			nodes {
+				... on Product {
+					...Product
+				}
+			}
+		}
+	}
+	collections: field(key: "collections") {
+		references(first: 250) {
+			nodes {
+				... on Collection {
+					handle
+					description: metafield(namespace: "collection", key: "description") {
+						value
+					}
+					heading: metafield(namespace: "collection", key: "heading") {
+						value
+					}
+					poster: metafield(namespace: "collection", key: "poster") {
+						reference {
+							... on MediaImage {
+								...Image
+							}
+							... on Video {
+								...Video
+							}
+						}
+					}
+					opacity: metafield(namespace: "collection", key: "poster_opacity") {
+						value
+					}
+				}
+			}
+		}
+	}
+	networks: field(key: "networks") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...Network
+				}
+			}
+		}
+	}
+	reviews: field(key: "reviews") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...Review
+				}
+			}
+		}
+	}
+	articles: field(key: "articles") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...Article
+				}
+			}
+		}
+	}
+	blog: field(key: "blog_collections") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					handle
+					name: field(key: "name") {
+						value
+					}
+					articles: field(key: "articles") {
+						references(first: 250) {
+							nodes {
+								... on Metaobject {
+									...Article
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

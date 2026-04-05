@@ -1,0 +1,31 @@
+#import "../../fragments/product/CartProduct.graphql"
+
+query Cart($cartId: ID!) {
+	cart(id: $cartId) {
+		id
+		checkoutUrl
+		lines(first: 250) {
+			nodes {
+				id
+				quantity
+				merchandise {
+					... on ProductVariant {
+						id
+						quantityAvailable
+						selectedOptions {
+							value
+						}
+						product {
+							...CartProduct
+						}
+					}
+				}
+			}
+		}
+		cost {
+			totalAmount {
+				amount
+			}
+		}
+	}
+}

@@ -1,0 +1,25 @@
+#import "../file/Image.graphql"
+
+fragment SizeChart on Metaobject {
+	file: field(key: "file") {
+		reference {
+			... on MediaImage {
+				image {
+					url(
+						transform: {
+							preferredContentType: WEBP
+							crop: CENTER
+							maxWidth: 1000
+							maxHeight: 1000
+							scale: 2
+						}
+					)
+					altText
+				}
+			}
+		}
+	}
+	chart: field(key: "chart") {
+		value
+	}
+}

@@ -1,0 +1,106 @@
+.header {
+	@apply relative border-b;
+	border-bottom-color: #e7e7e7;
+}
+.marquee {
+	@apply py-4 text-white;
+	background-color: #22201d;
+}
+.marquee,
+.items {
+	@apply flex items-center;
+}
+.items {
+	@apply gap-8 px-4;
+}
+.item {
+	@apply whitespace-nowrap font-montserrat font-bold uppercase flex items-center gap-8;
+	font-size: 14px;
+
+	> svg {
+		@apply w-4 h-4;
+	}
+}
+.wrapper {
+	@apply h-20 grid items-center gap-10 -ml-7 -mr-2.5;
+	width: calc(100% + 38px);
+	grid-template-columns: 1fr auto 1fr;
+}
+.trigger,
+.head {
+	@apply hidden;
+}
+.head {
+	@apply relative items-center justify-between px-6;
+	box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.1);
+}
+.heading {
+	@apply uppercase font-montserrat font-bold;
+}
+.menu {
+	@apply h-full;
+}
+.box {
+	@apply justify-end flex items-center gap-2.5;
+}
+
+@media (max-width: 800px) {
+	.wrapper {
+		@apply gap-5 -ml-2.5;
+		width: calc(100% + 20px);
+		height: 68px;
+	}
+	.trigger {
+		@apply p-2.5 block justify-self-start;
+
+		> svg {
+			@apply w-6 h-6;
+		}
+	}
+	.head {
+		@apply flex;
+		height: 75px;
+	}
+	.close > svg {
+		@apply w-7 h-7;
+	}
+	.menu {
+		@apply fixed top-0 bottom-0 left-0 right-0 z-3 -translate-x-full bg-white;
+
+		&.opened {
+			@apply animate-slideFromLeft;
+		}
+	}
+	.marquee {
+		@apply py-4;
+	}
+	.items {
+		@apply gap-6 px-3;
+	}
+	.item {
+		@apply gap-6;
+	}
+}
+
+@media (max-width: 400px) {
+	.wrapper {
+		@apply -ml-2;
+		width: calc(100% + 16px);
+	}
+	.item {
+		font-size: 13px;
+	}
+	.head {
+		@apply px-5;
+		height: 70px;
+	}
+	.box {
+		@apply gap-1.5;
+	}
+	.trigger {
+		@apply p-2;
+	}
+	.caption {
+		font-size: 14px;
+	}
+}

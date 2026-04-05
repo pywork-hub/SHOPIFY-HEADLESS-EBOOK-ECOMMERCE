@@ -1,0 +1,12 @@
+.review {
+	@apply w-full text-white;
+}
+.media {
+	@apply w-full h-full relative flex items-end justify-start overflow-hidden;
+	padding-top: 125%;
+
+	> video,
+	> img {
+		@apply file-like-bg -z-2 transition-transform;
+	}
+}

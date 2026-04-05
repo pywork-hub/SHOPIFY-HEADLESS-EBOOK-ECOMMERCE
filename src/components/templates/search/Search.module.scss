@@ -1,0 +1,187 @@
+.overlay {
+	@apply animate-fade w-screen fixed top-0 bottom-0 left-0 right-0 z-3 bg-black/80;
+}
+.modal {
+	@apply animate-slideFromTop max-h-full bg-white overflow-auto;
+}
+.trigger,
+.field {
+	@apply w-full;
+	font-size: 14px;
+	border-radius: 4px;
+	background-color: #f5f5f5;
+
+	svg {
+		@apply w-5 h-5 stroke-black;
+	}
+}
+.trigger {
+	@apply px-4 flex items-center gap-4;
+	max-width: 300px;
+	color: #5a5a5a;
+
+	> span {
+		@apply py-5 text-ellipsis cursor-text;
+	}
+}
+.search {
+	@apply relative border-b py-6 flex justify-center;
+	border-block-color: #e7e7e7;
+}
+.close {
+	@apply absolute top-0 bottom-0 right-10 my-auto;
+
+	> svg {
+		@apply w-7 h-7;
+	}
+}
+.field {
+	@apply relative;
+	max-width: 350px;
+
+	> svg {
+		@apply left-4 my-auto;
+	}
+
+	> svg:first-child {
+		@apply cursor-text;
+	}
+
+	&:hover > .input {
+		border-color: #000;
+	}
+}
+.reset,
+.field > svg {
+	@apply absolute top-0 bottom-0;
+}
+.reset {
+	@apply w-12 right-0 flex items-center justify-center;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.input {
+	@apply w-full h-11 px-12 border border-transparent bg-transparent transition-colors;
+	border-radius: inherit;
+	color: #313131;
+
+	&::placeholder {
+		color: #5a5a5a;
+	}
+
+	&:focus,
+	&.active {
+		border-color: #000;
+	}
+}
+.heading {
+	@apply uppercase font-montserrat font-bold mb-4;
+}
+.content {
+	@apply py-8 flex flex-col gap-10;
+}
+.row,
+.suggested {
+	@apply w-full flex items-start justify-between;
+}
+.row {
+	@apply gap-10;
+}
+.suggested {
+	@apply gap-4;
+}
+.box {
+	@apply flex items-center justify-center;
+	min-height: 60vh;
+}
+.loader {
+	@apply w-10 h-10 border-4;
+	border-color: #ccc;
+	border-left-color: #121212;
+}
+.all {
+	@apply pt-3 border-t flex justify-end;
+	border-top-color: #e7e7e7;
+}
+.more {
+	@apply pl-4 py-3.5;
+	font-size: 16px;
+
+	> span {
+		@apply capitalize font-bold;
+	}
+}
+
+@media (max-width: 1200px) {
+	.trigger {
+		@apply w-fit p-2.5 bg-transparent;
+
+		> svg {
+			@apply w-6 h-6;
+		}
+
+		> span {
+			@apply hidden;
+		}
+	}
+}
+
+@media (max-width: 1000px) {
+	.search {
+		@apply justify-between items-center gap-4 border-b-0 pb-0;
+	}
+	.field {
+		@apply max-w-full;
+	}
+	.close {
+		@apply static;
+	}
+	.row,
+	.content {
+		@apply gap-8;
+	}
+	.row,
+	.suggested {
+		@apply flex-col;
+	}
+	.suggested {
+		@apply gap-6;
+	}
+	.trigger {
+		@apply p-2.5 bg-transparent;
+
+		> svg {
+			@apply w-6 h-6;
+		}
+
+		> span {
+			@apply hidden;
+		}
+	}
+	.more {
+		font-size: 15px;
+	}
+}
+
+@media (max-width: 800px) {
+	.search {
+		@apply pt-4;
+	}
+	.modal {
+		@apply w-full h-full;
+	}
+}
+
+@media (max-width: 400px) {
+	.input {
+		@apply pr-4;
+	}
+	.trigger {
+		@apply p-2;
+	}
+	.more {
+		@apply p-2;
+	}
+}

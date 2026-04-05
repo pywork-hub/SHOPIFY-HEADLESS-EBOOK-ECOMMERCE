@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+
+* {
+	scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+ul,
+li {
+	@apply list-none;
+}
+
+a {
+	@apply inline-block;
+}
+
+input,
+input:focus {
+	outline: none;
+}
+
+body {
+	@apply min-h-screen flex flex-col font-roboto leading-sm;
+	font-size: 16px;
+	color: #121212;
+}
+
+main {
+	@apply flex flex-col;
+	flex: 1;
+}
+
+#shopify-chat {
+	@apply relative z-1;
+}
+
+#ShopifyChat {
+	bottom: 5px !important;
+	right: 10px !important;
+}

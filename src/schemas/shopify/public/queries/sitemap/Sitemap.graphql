@@ -1,0 +1,90 @@
+query Sitemap {
+	products(first: 250) {
+		nodes {
+			handle
+			updatedAt
+			images(first: 250) {
+				nodes {
+					url
+				}
+			}
+		}
+	}
+	collections(first: 250) {
+		nodes {
+			handle
+			updatedAt
+			image {
+				url
+			}
+		}
+	}
+	categories: metaobjects(first: 250, type: "blog_category") {
+		nodes {
+			... on Metaobject {
+				handle
+				updatedAt
+			}
+		}
+	}
+	tags: metaobjects(first: 250, type: "blog_tag") {
+		nodes {
+			... on Metaobject {
+				handle
+				updatedAt
+			}
+		}
+	}
+	articles: metaobjects(first: 250, type: "blog_article") {
+		nodes {
+			... on Metaobject {
+				handle
+				updatedAt
+				poster: field(key: "poster") {
+					reference {
+						... on MediaImage {
+							image {
+								url
+								altText
+							}
+						}
+					}
+				}
+				banner: field(key: "banner") {
+					reference {
+						... on MediaImage {
+							image {
+								url
+								altText
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	policies: pages(first: 250) {
+		nodes {
+			handle
+			updatedAt
+		}
+	}
+	policies: pages(first: 250) {
+		nodes {
+			handle
+			updatedAt
+		}
+	}
+	pages: metaobjects(first: 250, type: "page") {
+		nodes {
+			handle
+			updatedAt
+			priority: field(key: "priority") {
+				value
+			}
+			frequency: field(key: "frequency") {
+				value
+			}
+		}
+	}
+}

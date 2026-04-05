@@ -1,0 +1,105 @@
+#import "../accordion/AccordionItem.graphql"
+#import "../size-chart/SizeChart.graphql"
+
+fragment CurrentProduct on Product {
+	id
+	title
+	handle
+	descriptionHtml
+	availableForSale
+	priceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	compareAtPriceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	images(first: 100) {
+		nodes {
+			url(transform: { preferredContentType: WEBP })
+			altText
+		}
+	}
+	variants(first: 100) {
+		nodes {
+			id
+			availableForSale
+			selectedOptions {
+				value
+			}
+		}
+	}
+	marketplaces: metafield(namespace: "product", key: "marketplaces") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...MarketplaceLink
+				}
+			}
+		}
+	}
+	rating: metafield(namespace: "reviews", key: "rating") {
+		value
+	}
+	rates: metafield(namespace: "reviews", key: "rating_count") {
+		value
+	}
+	excerpt: metafield(namespace: "product", key: "description") {
+		value
+	}
+	format: metafield(namespace: "product", key: "format") {
+		reference {
+			... on Metaobject {
+				...Format
+			}
+		}
+	}
+	colors: metafield(namespace: "product", key: "colors") {
+		references(first: 100) {
+			nodes {
+				... on Product {
+					title
+					handle
+					images(first: 1) {
+						nodes {
+							url(
+								transform: {
+									preferredContentType: WEBP
+									crop: CENTER
+									maxWidth: 300
+									maxHeight: 400
+									scale: 2
+								}
+							)
+							altText
+						}
+					}
+					format: metafield(namespace: "product", key: "format") {
+						reference {
+							... on Metaobject {
+								label: field(key: "label") {
+									value
+								}
+								color: field(key: "color") {
+									value
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	accordions: metafield(namespace: "product", key: "accordions") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...AccordionItem
+				}
+			}
+		}
+	}
+}

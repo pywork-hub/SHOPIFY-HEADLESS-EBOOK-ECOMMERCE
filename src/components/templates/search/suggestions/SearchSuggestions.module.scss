@@ -1,0 +1,24 @@
+.column {
+	@apply w-full;
+	max-width: 200px;
+}
+.heading {
+	@apply pb-3 border-b mb-1;
+	border-bottom-color: #e7e7e7;
+}
+.link {
+	@apply font-montserrat text-ellipsis capitalize w-full py-2.5;
+	font-size: 15px;
+	letter-spacing: 0.3px;
+	color: #444444;
+
+	> span {
+		@apply text-black font-semibold;
+	}
+}
+
+@media (max-width: 1000px) {
+	.column {
+		@apply max-w-full;
+	}
+}

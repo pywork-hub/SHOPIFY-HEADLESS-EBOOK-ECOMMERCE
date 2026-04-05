@@ -1,0 +1,16 @@
+query CurrentProductSeo($slug: String!) {
+	product(handle: $slug) {
+		seo {
+			title
+			description
+		}
+		images(first: 100) {
+			nodes {
+				url
+				width
+				height
+				altText
+			}
+		}
+	}
+}

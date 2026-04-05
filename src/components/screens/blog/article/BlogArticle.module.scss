@@ -1,0 +1,156 @@
+.section {
+	&:first-child {
+		@apply pt-20;
+	}
+
+	&:last-child {
+		@apply pb-20;
+	}
+}
+.content {
+	@apply flex flex-col gap-16;
+}
+.related {
+	@apply mt-20;
+}
+.head {
+	@apply mb-10;
+}
+.heading {
+	@apply font-montserrat font-bold leading-md mb-3.5;
+	font-size: 35px;
+}
+.categories {
+	@apply flex items-center gap-3 mb-5 overflow-x-auto;
+}
+.category {
+	@apply button-gray px-8;
+	height: 52px;
+	font-size: 14px;
+}
+.terms {
+	@apply flex items-center gap-3 leading-lg;
+}
+.term {
+	font-size: 14px;
+	color: #6e6e6e;
+
+	& + .term {
+		@apply relative pl-4;
+
+		&::before {
+			@apply absolute top-0 bottom-0 left-0 my-auto;
+			content: '/';
+		}
+	}
+}
+.tags {
+	@apply flex items-center gap-2 mt-6 overflow-x-auto;
+}
+.tag {
+	@apply whitespace-nowrap min-w-fit py-2 px-4 border rounded-full transition-colors;
+	font-size: 14px;
+	border-color: #e7e7e7;
+	color: #6e6e6e;
+
+	&:hover {
+		@apply border-black bg-black text-white;
+	}
+}
+.banner {
+	@apply flex;
+
+	> video,
+	> img {
+		@apply object-cover;
+	}
+}
+.intro {
+	@apply w-full font-montserrat leading-lg mx-auto;
+	max-width: 1000px;
+	font-size: 22px;
+	word-break: break-word;
+}
+
+@media (max-width: 1400px) {
+	.section {
+		&:first-child {
+			@apply pt-14;
+		}
+
+		&:last-child {
+			@apply pb-16;
+		}
+	}
+	.related {
+		@apply mt-14;
+	}
+}
+
+@media (max-width: 1200px) {
+	.content {
+		@apply gap-11;
+	}
+	.banner {
+		@apply -ml-10;
+		width: calc(100% + 80px);
+	}
+	.heading {
+		font-size: 30px;
+	}
+	.category {
+		@apply px-7;
+		height: 50px;
+	}
+	.intro {
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 1000px) {
+	.banner {
+		@apply -ml-6;
+		width: calc(100% + 48px);
+	}
+}
+
+@media (max-width: 800px) {
+	.heading {
+		font-size: 27px;
+	}
+}
+
+@media (max-width: 400px) {
+	.content {
+		@apply gap-9;
+	}
+	.banner {
+		width: calc(100% + 40px);
+		margin-left: -20px;
+	}
+	.category {
+		@apply h-11;
+	}
+	.section {
+		&:first-child {
+			@apply pt-12;
+		}
+
+		&:last-child {
+			@apply pb-14;
+		}
+	}
+	.head {
+		@apply mb-8;
+	}
+	.heading {
+		@apply mb-4;
+		font-size: 25px;
+	}
+	.tags {
+		@apply mt-5;
+	}
+	.intro {
+		font-size: 18px;
+	}
+}

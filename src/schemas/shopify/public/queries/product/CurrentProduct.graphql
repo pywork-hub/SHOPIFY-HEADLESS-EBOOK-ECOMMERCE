@@ -1,0 +1,44 @@
+#import "../../fragments/product/CurrentProduct.graphql"
+#import "../../fragments/slider/Slider.graphql"
+#import "../../fragments/content/Content.graphql"
+#import "../../fragments/accordion/Accordion.graphql"
+
+query CurrentProduct($slug: String!) {
+	product(handle: $slug) {
+		...CurrentProduct
+		description
+		options {
+			values
+		}
+		collections(first: 250) {
+			nodes {
+				title
+				handle
+			}
+		}
+		body: metafield(namespace: "product", key: "body") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						type
+
+						# BANNER
+						...Banner
+
+						# COLLECTION
+						...Slider
+
+						# MARQUEE
+						...Marquee
+
+						# ACCORDION
+						...Accordion
+
+						# CONTENT
+						...Content
+					}
+				}
+			}
+		}
+	}
+}

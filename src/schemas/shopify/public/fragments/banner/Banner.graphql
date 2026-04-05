@@ -1,0 +1,51 @@
+#import "../file/Image.graphql"
+#import "../file/Video.graphql"
+#import "../button/Button.graphql"
+
+fragment Banner on Metaobject {
+	heading: field(key: "heading") {
+		value
+	}
+	description: field(key: "description") {
+		value
+	}
+	button: field(key: "button") {
+		reference {
+			... on Metaobject {
+				...Button
+			}
+		}
+	}
+	theme: field(key: "theme") {
+		value
+	}
+	size: field(key: "size") {
+		value
+	}
+	caption: field(key: "caption") {
+		value
+	}
+	opacity: field(key: "opacity") {
+		value
+	}
+	file: field(key: "file") {
+		reference {
+			... on MediaImage {
+				...Image
+			}
+			... on Video {
+				...Video
+			}
+		}
+	}
+	mobileFile: field(key: "mobile_file") {
+		reference {
+			... on MediaImage {
+				...Image
+			}
+			... on Video {
+				...Video
+			}
+		}
+	}
+}

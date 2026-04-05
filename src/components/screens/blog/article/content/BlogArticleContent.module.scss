@@ -1,0 +1,285 @@
+.content {
+	.section,
+	> .box,
+	> video,
+	> iframe,
+	> img,
+	> blockquote > p,
+	> p,
+	> h1,
+	> h2,
+	> h3,
+	> h4,
+	> h5,
+	> ol,
+	> ul {
+		@apply w-full mx-auto;
+		max-width: 1000px;
+	}
+
+	&:not(.section),
+	&:not(.collection),
+	&:not(.item) {
+		@apply leading-lg;
+
+		> img {
+			@apply flex;
+		}
+
+		> blockquote > p,
+		> p,
+		> h1,
+		> h2,
+		> h3,
+		> h4,
+		> h5,
+		> ol,
+		> ul {
+			@apply font-montserrat mb-8;
+		}
+
+		> blockquote > p,
+		> p,
+		> ul > div,
+		> ul > li,
+		> ul > p,
+		> ul > span,
+		> ul > ul {
+			color: #444;
+		}
+
+		> section:last-child,
+		> h1:last-child,
+		> h2:last-child,
+		> h3:last-child,
+		> h4:last-child,
+		> h5:last-child,
+		> p:last-child,
+		> ul li p,
+		> ol li p {
+			@apply mb-0;
+		}
+
+		> a:not(.button),
+		> p a,
+		> ul li p > a,
+		> ol li p > a,
+		> span {
+			@apply text-black underline underline-offset-4;
+		}
+
+		> a:not(.button),
+		> p a,
+		> ul li p > a,
+		> ol li p > a {
+			@apply transition-colors;
+
+			&:hover {
+				color: #6e6e6e;
+			}
+		}
+
+		> h1,
+		> h2,
+		> h3,
+		> h4,
+		> h5,
+		> p a,
+		> p b {
+			@apply font-medium;
+		}
+
+		> blockquote > p {
+			font-size: 22px;
+		}
+
+		> blockquote > p {
+			@apply pl-8 border-l-black;
+			border-left-width: 3px;
+		}
+
+		> p {
+			font-size: 18px;
+			word-break: break-word;
+		}
+
+		> h1 {
+			font-size: 32px;
+		}
+
+		> h2 {
+			font-size: 24px;
+		}
+
+		> h3 {
+			font-size: 20px;
+		}
+
+		> h4 {
+			font-size: 16px;
+		}
+
+		> h5 {
+			@apply font-semibold;
+			font-size: 14px;
+		}
+
+		> ol,
+		> ul {
+			@apply flex flex-col items-start gap-2;
+		}
+
+		> ul li {
+			margin-left: 17px;
+			list-style: outside;
+		}
+
+		> ol li {
+			@apply ml-5;
+		}
+
+		> ol li {
+			list-style-type: decimal;
+			list-style-position: outside;
+		}
+
+		> iframe,
+		> img,
+		> video,
+		> section {
+			@apply my-20;
+		}
+	}
+}
+.collection {
+	@apply w-full mx-auto;
+	max-width: 1120px;
+}
+.button {
+	@apply w-fit h-12 px-12;
+	font-size: 14px;
+}
+
+@media (max-width: 1500px) {
+	.collection {
+		max-width: 1080px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.content {
+		&:not(.section),
+		&:not(.collection),
+		&:not(.item) {
+			.section,
+			> .box,
+			> video,
+			> iframe,
+			> img,
+			> blockquote > p,
+			> p,
+			> h1,
+			> h2,
+			> h3,
+			> h4,
+			> h5,
+			> ol,
+			> ul {
+				@apply max-w-full;
+			}
+
+			> blockquote > p {
+				@apply pl-6;
+				font-size: 20px;
+			}
+
+			> p {
+				font-size: 17px;
+			}
+
+			> h1 {
+				font-size: 23px;
+			}
+
+			> h2 {
+				font-size: 20px;
+			}
+
+			> h3 {
+				font-size: 16px;
+			}
+
+			> h4 {
+				@apply font-semibold;
+				font-size: 14px;
+			}
+
+			> h5 {
+				font-size: 12px;
+			}
+
+			> iframe,
+			> img,
+			> video,
+			> section {
+				@apply my-12;
+			}
+		}
+	}
+	.collection {
+		@apply -ml-10;
+		min-width: calc(100% + 80px);
+		max-width: calc(100% + 80px);
+	}
+}
+
+@media (max-width: 1000px) {
+	.collection {
+		@apply -ml-6;
+		min-width: calc(100% + 48px);
+		max-width: calc(100% + 48px);
+	}
+}
+
+@media (max-width: 800px) {
+	.content {
+		&:not(.section),
+		&:not(.collection),
+		&:not(.item) {
+			> iframe,
+			> img,
+			> video,
+			> section {
+				@apply my-10;
+			}
+		}
+	}
+}
+
+@media (max-width: 500px) {
+	.button {
+		@apply w-full;
+	}
+}
+
+@media (max-width: 400px) {
+	.content {
+		&:not(.section),
+		&:not(.collection),
+		&:not(.item) {
+			> blockquote > p {
+				@apply pl-5;
+				font-size: 18px;
+			}
+
+			> p {
+				font-size: 16px;
+			}
+		}
+	}
+	.collection {
+		@apply -ml-5;
+		min-width: calc(100% + 40px);
+		max-width: calc(100% + 40px);
+	}
+}

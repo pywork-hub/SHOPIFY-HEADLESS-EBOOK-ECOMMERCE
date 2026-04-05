@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /policy
+Disallow: /search
+
+User-agent: SeobilityBot
+Allow: /
+
+User-agent: Pinterestbot
+Disallow: /
+
+Sitemap: https://signofpain.com/sitemap.xml
+Host: https://signofpain.com

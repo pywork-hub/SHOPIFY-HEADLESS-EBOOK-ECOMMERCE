@@ -1,0 +1,29 @@
+fragment SchemaProduct on Product {
+	title
+	handle
+	availableForSale
+	totalInventory
+	images(first: 1) {
+		nodes {
+			url
+			altText
+		}
+	}
+	priceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	color: metafield(namespace: "product", key: "color") {
+		reference {
+			... on Metaobject {
+				label: field(key: "label") {
+					value
+				}
+			}
+		}
+	}
+	options {
+		values
+	}
+}

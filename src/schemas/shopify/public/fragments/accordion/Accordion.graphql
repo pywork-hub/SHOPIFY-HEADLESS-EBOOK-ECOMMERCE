@@ -1,0 +1,16 @@
+#import "./AccordionItem.graphql"
+
+fragment Accordion on Metaobject {
+	heading: field(key: "heading") {
+		value
+	}
+	items: field(key: "items") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...AccordionItem
+				}
+			}
+		}
+	}
+}

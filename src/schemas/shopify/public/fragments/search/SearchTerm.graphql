@@ -1,0 +1,8 @@
+fragment SearchTerm on Metaobject {
+	name: field(key: "name") {
+		value
+	}
+	searchTerm: field(key: "term") {
+		value
+	}
+}

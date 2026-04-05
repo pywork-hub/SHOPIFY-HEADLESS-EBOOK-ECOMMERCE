@@ -1,0 +1,27 @@
+.empty {
+	@apply h-full flex items-center justify-center;
+	padding-bottom: 72px;
+}
+.box {
+	@apply w-full text-center;
+	max-width: 250px;
+}
+.heading {
+	@apply uppercase font-montserrat font-bold mb-4;
+}
+.description {
+	@apply font-medium mb-5;
+	font-size: 15px;
+	color: #6e6e6e;
+}
+.button {
+	@apply button-dark w-full h-14 px-5;
+	font-size: 15px;
+}
+
+@media (max-width: 1000px) {
+	.empty {
+		@apply pb-20;
+		flex: 1;
+	}
+}

@@ -1,0 +1,46 @@
+.foot {
+	@apply w-full fixed left-0 right-0 bottom-0 border-t py-5 bg-white;
+	border-top-color: #e7e7e7;
+}
+.checkout {
+	@apply px-4;
+}
+.button {
+	@apply button-dark w-full h-12 gap-2.5 mb-4;
+	font-size: 14px;
+
+	> svg {
+		@apply w-5 h-5 fill-white;
+	}
+}
+.loader {
+	@apply w-6 h-6;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #121212;
+}
+.methods {
+	@apply flex justify-center flex-wrap gap-2;
+
+	svg {
+		@apply w-10;
+	}
+}
+
+@media (max-width: 1000px) {
+	.methods {
+		@apply hidden;
+	}
+	.button {
+		@apply mb-0;
+	}
+}
+
+@media (max-width: 600px) {
+	.foot {
+		@apply py-4;
+	}
+	.checkout {
+		@apply px-5;
+	}
+}

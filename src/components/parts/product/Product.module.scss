@@ -1,0 +1,109 @@
+.product {
+	@apply w-full leading-sm font-montserrat;
+}
+.link {
+	@apply relative w-full h-full;
+}
+.card {
+	@apply relative flex;
+}
+.media {
+	@apply relative overflow-hidden;
+	padding-top: 140%;
+
+	> img {
+		@apply -z-1 file-like-bg object-contain scale-105;
+	}
+}
+.badge {
+	@apply uppercase h-10 px-4 absolute top-3.5 flex items-center justify-center gap-1 font-semibold;
+	font-size: 15px;
+	border-radius: 5px;
+
+	&.left {
+		@apply left-3.5;
+	}
+
+	&.right {
+		@apply right-3.5;
+	}
+
+	> svg {
+		@apply w-5 h-5;
+		fill: inherit;
+	}
+}
+.price {
+	@apply flex items-center gap-2;
+	font-size: 17px;
+
+	> span:first-child {
+		@apply font-bold;
+	}
+
+	> span:nth-child(2) {
+		@apply line-through font-medium;
+		color: #bf2e35;
+	}
+}
+.details {
+	@apply pt-4;
+}
+.rating {
+	@apply flex items-center gap-2 font-montserrat mb-3.5;
+}
+.stars {
+	@apply flex items-center gap-0.5;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+.summary {
+	@apply underline underline-offset-4;
+	font-size: 14px;
+}
+.name,
+.type > span {
+	@apply text-ellipsis;
+}
+.name {
+	@apply uppercase font-semibold mb-2.5;
+}
+.format {
+	@apply flex items-center gap-1 font-medium mb-3.5;
+	font-size: 15px;
+	color: var(--color);
+
+	> svg {
+		@apply w-5 h-5;
+	}
+}
+
+@media (max-width: 1600px) {
+	.badge {
+		@apply px-3;
+	}
+}
+
+@media (max-width: 1400px) {
+	.badge {
+		@apply h-9;
+		font-size: 14px;
+	}
+}
+
+@media (max-width: 600px) {
+	.badge {
+		@apply h-10 px-3 top-3;
+		font-size: 14px;
+
+		&.left {
+			@apply left-3;
+		}
+
+		&.right {
+			@apply right-3;
+		}
+	}
+}

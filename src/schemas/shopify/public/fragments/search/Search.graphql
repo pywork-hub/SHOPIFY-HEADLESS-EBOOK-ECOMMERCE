@@ -1,0 +1,22 @@
+#import "../search/SearchTerm.graphql"
+
+fragment Search on Metaobject {
+	tags: field(key: "tags") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...SearchTerm
+				}
+			}
+		}
+	}
+	suggestions: field(key: "suggestions") {
+		references(first: 250) {
+			nodes {
+				... on Metaobject {
+					...SearchTerm
+				}
+			}
+		}
+	}
+}

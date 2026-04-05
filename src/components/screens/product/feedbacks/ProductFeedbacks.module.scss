@@ -1,0 +1,20 @@
+.heading {
+	@apply uppercase font-montserrat font-bold leading-sm text-ellipsis;
+	font-size: 25px;
+}
+.more {
+	@apply button-dark w-fit h-14 mt-10 mx-auto;
+	min-width: 200px;
+}
+.loader {
+	@apply w-7 h-7;
+	border-width: 3px;
+	border-color: #e6e6e6;
+	border-left-color: #121212;
+}
+
+@media (max-width: 400px) {
+	.heading {
+		font-size: 23px;
+	}
+}

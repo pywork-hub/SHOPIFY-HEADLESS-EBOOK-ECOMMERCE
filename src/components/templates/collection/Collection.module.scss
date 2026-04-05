@@ -1,0 +1,140 @@
+.top {
+	@apply flex items-end justify-between gap-5 mb-5;
+}
+.wrapper {
+	@apply w-full;
+}
+.head {
+	@apply flex items-center gap-6 mb-2.5 font-bold;
+}
+.heading {
+	@apply uppercase font-montserrat leading-sm text-ellipsis;
+	font-size: 25px;
+}
+.button {
+	@apply whitespace-nowrap capitalize underline underline-offset-2;
+}
+.description {
+	@apply leading-lg;
+}
+.arrows {
+	@apply ml-auto flex gap-4;
+}
+.prev,
+.next {
+	@apply w-11 h-11 transition-colors;
+
+	> svg {
+		@apply w-5 h-5;
+	}
+
+	&:disabled {
+		background-color: #e6e6e6;
+		color: #6e6e6e;
+	}
+
+	&:not(:disabled) {
+		@apply bg-black text-white;
+	}
+}
+.tabs {
+	@apply flex gap-1.5 mt-3 overflow-x-auto;
+}
+.tab {
+	@apply button-gray h-11 px-6;
+	font-size: 13px;
+
+	&.picked {
+		@apply cursor-default bg-black text-white;
+	}
+}
+.items {
+	@apply gap-2;
+	padding: 0 60px;
+}
+.item {
+	max-width: calc(100% / 4 - 6px);
+	min-width: calc(100% / 4 - 6px);
+}
+
+@media (max-width: 1500px) {
+	.items {
+		@apply px-10;
+	}
+}
+
+@media (max-width: 1000px) {
+	.arrows {
+		@apply hidden;
+	}
+	.items {
+		@apply px-6;
+	}
+	.item {
+		max-width: calc(100% / 3 - 6px);
+		min-width: calc(100% / 3 - 6px);
+	}
+}
+
+@media (max-width: 800px) {
+	.item {
+		max-width: calc(50% - 4px);
+		min-width: calc(50% - 4px);
+	}
+}
+
+@media (max-width: 600px) {
+	.box {
+		@apply w-full;
+	}
+	.head {
+		@apply items-center justify-between;
+	}
+	.button {
+		@apply h-10 px-4 no-underline;
+		font-size: 13px;
+
+		&.light {
+			@apply button-light;
+		}
+
+		&.dark {
+			@apply button-dark;
+		}
+
+		&.gray {
+			@apply button-gray;
+		}
+
+		&.outline_light {
+			@apply button-outline-light;
+		}
+
+		&.outline_dark {
+			@apply button-outline-dark;
+		}
+
+		&.outline_light,
+		&.outline_dark {
+			@apply border;
+		}
+	}
+	.item {
+		@apply min-w-full max-w-full;
+	}
+}
+
+@media (max-width: 400px) {
+	.head {
+		@apply gap-5;
+	}
+	.heading {
+		font-size: 23px;
+	}
+	.description {
+		font-size: 15px;
+	}
+	.items {
+		@apply px-5;
+	}
+}

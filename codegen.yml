@@ -1,0 +1,18 @@
+generates:
+  ./src/__generated__/shopify/shopify.ts:
+    schema:
+      - https://domain.com.myshopify.com/api/2025-10/graphql.json:
+          headers:
+            X-Shopify-Storefront-Access-Token: 9f9f95225556acefb390e7f9f0cccf11
+            Content-Type: application/json
+    documents: 'src/schemas/shopify/**/*.graphql'
+    plugins:
+      - typescript
+      - typescript-operations
+      - typescript-react-apollo
+    config:
+      skipTypename: true
+      preResolveTypes: true
+      strictNullChecks: true
+      maybeValue: T
+      reactApolloVersion: 3

@@ -1,0 +1,9 @@
+.slider {
+	@apply overflow-y-hidden overflow-x-auto flex items-start cursor-grab;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+
+	&::-webkit-scrollbar {
+		@apply hidden;
+	}
+}

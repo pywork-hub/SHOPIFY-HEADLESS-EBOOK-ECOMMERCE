@@ -1,0 +1,33 @@
+.column {
+	@apply w-full;
+	max-width: calc(50% - 20px);
+}
+.box {
+	@apply flex items-center gap-4;
+
+	> svg {
+		@apply min-w-6 max-w-6 min-h-6 max-h-6;
+	}
+}
+.track {
+	@apply h-1.5 mt-2.5;
+	background-color: #ebebeb;
+}
+.thumb {
+	@apply bg-black;
+}
+.list {
+	@apply flex gap-2;
+}
+.link {
+	@apply button-gray py-3 px-4 text-ellipsis;
+	font-size: 12px;
+	letter-spacing: 0.3px;
+	border-radius: 4px;
+}
+
+@media (max-width: 1000px) {
+	.column {
+		@apply max-w-full;
+	}
+}

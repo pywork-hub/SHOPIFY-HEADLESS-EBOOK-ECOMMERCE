@@ -1,0 +1,19 @@
+#import "../../fragments/article/Article.graphql"
+
+query CurrentBlogTagArticles($slug: String!, $take: Int!, $after: String) {
+	tag: metaobject(handle: { handle: $slug, type: "blog_tag" }) {
+		articles: field(key: "articles") {
+			references(first: $take, after: $after) {
+				nodes {
+					... on Metaobject {
+						...Article
+					}
+				}
+				pageInfo {
+					hasNextPage
+					endCursor
+				}
+			}
+		}
+	}
+}

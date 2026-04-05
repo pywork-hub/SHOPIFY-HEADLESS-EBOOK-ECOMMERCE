@@ -1,0 +1,17 @@
+fragment Badge on Metaobject {
+	icon: field(key: "icon") {
+		value
+	}
+	label: field(key: "label") {
+		value
+	}
+	background: field(key: "background") {
+		value
+	}
+	color: field(key: "color") {
+		value
+	}
+	side: field(key: "side") {
+		value
+	}
+}

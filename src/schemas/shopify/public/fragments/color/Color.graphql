@@ -1,0 +1,8 @@
+fragment Color on Metaobject {
+	label: field(key: "label") {
+		value
+	}
+	color: field(key: "color") {
+		value
+	}
+}

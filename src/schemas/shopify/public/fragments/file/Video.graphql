@@ -1,0 +1,8 @@
+fragment Video on Video {
+	sources {
+		url
+		width
+		height
+		mimeType
+	}
+}

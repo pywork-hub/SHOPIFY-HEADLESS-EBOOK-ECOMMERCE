@@ -1,0 +1,43 @@
+#import "../../fragments/content/Content.graphql"
+#import "../../fragments/article/Article.graphql"
+
+query BlogPage($take: Int!, $sort: String!) {
+	blog: metaobject(handle: { handle: "page", type: "blog_page" }) {
+		heading: field(key: "heading") {
+			value
+		}
+		description: field(key: "description") {
+			value
+		}
+		categories: field(key: "categories") {
+			references(first: 250) {
+				nodes {
+					... on Metaobject {
+						name: field(key: "name") {
+							value
+						}
+						handle
+					}
+				}
+			}
+		}
+		content: field(key: "content") {
+			reference {
+				... on Metaobject {
+					...Content
+				}
+			}
+		}
+	}
+	articles: metaobjects(first: $take, sortKey: $sort, type: "blog_article") {
+		nodes {
+			... on Metaobject {
+				...Article
+			}
+		}
+		pageInfo {
+			hasNextPage
+			endCursor
+		}
+	}
+}

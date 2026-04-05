@@ -1,0 +1,15 @@
+fragment MarketplaceLink on Metaobject {
+	marketplace: field(key: "marketplace") {
+		reference {
+			... on Metaobject {
+				...Marketplace
+			}
+		}
+	}
+	link: field(key: "link") {
+		value
+	}
+	isFixed: field(key: "is_fixed") {
+		value
+	}
+}

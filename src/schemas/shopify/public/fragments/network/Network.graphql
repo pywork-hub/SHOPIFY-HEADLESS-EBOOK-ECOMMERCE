@@ -1,0 +1,27 @@
+#import "../file/Image.graphql"
+#import "../file/Video.graphql"
+
+fragment Network on Metaobject {
+	heading: field(key: "heading") {
+		value
+	}
+	description: field(key: "description") {
+		value
+	}
+	opacity: field(key: "opacity") {
+		value
+	}
+	link: field(key: "link") {
+		value
+	}
+	file: field(key: "file") {
+		reference {
+			... on MediaImage {
+				...Image
+			}
+			... on Video {
+				...Video
+			}
+		}
+	}
+}

@@ -1,0 +1,52 @@
+#import "../badge/Badge.graphql"
+
+fragment Product on Product {
+	title
+	handle
+	priceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	compareAtPriceRange {
+		minVariantPrice {
+			amount
+		}
+	}
+	images(first: 1) {
+		nodes {
+			url(
+				transform: {
+					preferredContentType: WEBP
+					crop: CENTER
+					maxWidth: 600
+					maxHeight: 850
+					scale: 2
+				}
+			)
+			altText
+		}
+	}
+	rating: metafield(namespace: "reviews", key: "rating") {
+		value
+	}
+	rates: metafield(namespace: "reviews", key: "rating_count") {
+		value
+	}
+	format: metafield(namespace: "product", key: "format") {
+		reference {
+			... on Metaobject {
+				...Format
+			}
+		}
+	}
+	badges: metafield(namespace: "product", key: "badges") {
+		references(first: 2) {
+			nodes {
+				... on Metaobject {
+					...Badge
+				}
+			}
+		}
+	}
+}

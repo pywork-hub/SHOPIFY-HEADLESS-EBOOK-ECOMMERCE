@@ -1,0 +1,15 @@
+#import "../../fragments/product/Product.graphql"
+
+query CurrentCollectionProducts($slug: String!, $take: Int!, $after: String) {
+	collection(handle: $slug) {
+		products(first: $take, after: $after) {
+			nodes {
+				...Product
+			}
+			pageInfo {
+				endCursor
+				hasNextPage
+			}
+		}
+	}
+}
